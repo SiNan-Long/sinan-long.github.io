@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Jane SiNan Long</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jane SiNan Long is an astrophysicist at the Mullard Space Science Laboratory, University College London, who studies black holes, neutron stars and supernova neutrinos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f26b21'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%231b0d05'/%3E%3Cpath d='M16 2.5l1.5 5M25.5 6.5l-2.500 4.500M29.5 16l-5 1.500M25.500 25.500l-4.500-2.500M16 29.500l-1.500-5M6.500 25.500l2.500-4.500M2.500 16l5-1.500M6.500 6.500l4.500 2.500' stroke='%231b0d05' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jane SiNan Long","jobTitle":"PhD student in astrophysics","affiliation":{"@type":"CollegeOrUniversity","name":"Mullard Space Science Laboratory, University College London"},"sameAs":["https://orcid.org/0000-0002-2126-0050"]}</script>
+</head>
+<body>
+<a class="skip" href="#research">Skip to research</a>
+
+<header class="hero" id="top">
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#codes">Codes</a>
+    <a href="#talks">Talks</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="who">
+    <h1>Jane SiNan Long</h1>
+    <p class="lead">I work out what light and neutrinos can tell us about black holes and neutron stars.</p>
+    <p>PhD student in astrophysics at the Mullard Space Science Laboratory, University College London.</p>
+    <p class="links"><a href="mailto:sinan.long.23@ucl.ac.uk">sinan.long.23@ucl.ac.uk</a> <a href="Jane_SiNan_Long_CV.pdf">CV (PDF)</a> <a href="https://orcid.org/0000-0002-2126-0050">ORCID</a></p>
+  </div>
+  <canvas id="sky" role="img" aria-label="Short lines circle a dark disc, the shadow of a black hole. They show the direction of polarized light in a simulation."></canvas>
+  <div class="states">
+    <h2 id="field">Magnetic field around the black hole</h2>
+    <div class="choice" role="group" aria-labelledby="field">
+      <button type="button" data-state="mad" aria-pressed="true">Strong</button>
+      <button type="button" data-state="insane" aria-pressed="false">Intermediate</button>
+      <button type="button" data-state="sane" aria-pressed="false">Weak</button>
+    </div>
+    <div class="say" aria-live="polite">
+      <p data-say="mad" class="on">A strong, ordered field gives the most symmetric pattern. This state is called MAD, a magnetically arrested disc.</p>
+      <p data-say="insane">Here the pattern lies between the other two. This state is called INSANE, and it has been explored less than the others.</p>
+      <p data-say="sane">A weak field gives the least symmetric pattern. This state is called SANE, for standard and normal evolution.</p>
+    </div>
+    <p class="note">Polarized light in three of my simulations, averaged over time, at the observing frequency of the Event Horizon Telescope. Each line shows the direction of polarization, and longer lines mean more polarized light. From <a href="https://doi.org/10.1093/mnras/stag2215">Long et al. (2026b)</a>.</p>
+  </div>
+</header>
+
+<main>
+<section class="band" id="research">
+  <h2>Research</h2>
+
+  <article>
+    <div class="text">
+      <h3>Neutrino echoes from stars that collapse to black holes</h3>
+      <p>When a massive star collapses to a black hole, its neutrino signal is cut off within about half a millisecond (Gullin et al. 2022). Neutrinos that scatter off the surrounding matter take a longer path and arrive after the cutoff, as an echo. I ask what this echo can tell us about the matter around a newly formed black hole.</p>
+      <p>I developed a 3D Monte Carlo code that follows neutrinos in energy, direction and time, on CPUs and GPUs. With Kuo-Chuan Pan (National Tsing Hua University), I apply it to his 3D simulation of a star that explodes and still forms a black hole (Pan et al. 2021), and compare the result with a failed explosion of the same star. The paper is in preparation.</p>
+    </div>
+    <figure class="echo">
+      <div class="plot">
+        <svg id="echo" viewBox="0 0 640 400" role="img" aria-label="A black hole surrounded by matter. A curve around it, open towards Earth, encloses the matter from which no more echo reaches us."></svg>
+        <span class="earth">To Earth →</span><span class="bh">Black hole</span><span class="km"><i></i>300 km</span>
+      </div>
+      <label for="delay">Time since the last direct neutrinos <output id="ms" for="delay">1.0 ms</output></label>
+      <input id="delay" type="range" min="0.2" max="2.6" step="0.1" value="1">
+      <figcaption>Only neutrinos whose path was at least <b id="path">300 km</b> longer still reach us now. They come from the orange dots, outside the curve. Inside it, the echo is over. Distances are to scale, and the matter is drawn schematically.</figcaption>
+    </figure>
+  </article>
+
+  <article class="wide">
+    <div class="text">
+      <h3>Magnetic fields around supermassive black holes</h3>
+      <p>The Event Horizon Telescope maps the polarized light around the black holes in M87 and at the centre of our Galaxy. Polarization records the structure of the magnetic field, so I simulate the gas and trace its light through curved spacetime to learn how to read these images. I do this work with Yosuke Mizuno at the Tsung-Dao Lee Institute.</p>
+      <p>I found that radiative cooling makes the polarization pattern less symmetric and its twist more variable, with frequent reversals that are absent without cooling (<a href="https://doi.org/10.1093/mnras/stag1149">Long et al. 2026a</a>). I also led a comparison of three magnetic states. The intermediate one is not intermediate in time: it typically has the largest fraction of its variability at short periods (<a href="https://doi.org/10.1093/mnras/stag2215">Long et al. 2026b</a>).</p>
+    </div>
+    <figure class="gas">
+      <div><canvas data-run="mad" role="img" aria-label="Gas density, strong field: broken spiral arms with thin gaps"></canvas>Strong field</div>
+      <div><canvas data-run="insane" role="img" aria-label="Gas density, intermediate field: tightly wound spiral arms"></canvas>Intermediate</div>
+      <div><canvas data-run="sane" role="img" aria-label="Gas density, weak field: smooth, tightly wound spiral arms"></canvas>Weak field</div>
+      <figcaption><span class="scale"><i aria-hidden="true"></i><span>Thin</span><span>Dense</span></span><span>Gas density in the equatorial plane at one moment of each simulation. The maps reach 30 gravitational radii from the black hole, and the black circle covers the innermost three. In each map, the colours span a factor of 50 in density.</span></figcaption>
+    </figure>
+  </article>
+
+  <article class="turn">
+    <div class="text">
+      <h3>Neutron stars in compact binaries</h3>
+      <p>The heaviest neutron stars set some of the strongest limits on the equation of state of dense matter. Optical or gravitational wave data alone cannot separate the mass of a neutron star from the tilt of its orbit. I proposed combining the two: with LISA and optical telescopes, the mass of one with a white dwarf companion in our Galaxy could be measured to within 0.2 solar masses (<a href="https://doi.org/10.3847/1538-4357/adc0fd">Li &amp; Long 2025</a>).</p>
+      <p>In compact pulsar binaries, the winds of the two stars meet in a shock that is too small to resolve. I showed that this shock can explain the X-rays of PSR J1653−0158 (<a href="https://doi.org/10.3847/1538-4357/ac7720">Long et al. 2022</a>), and led two Liverpool Telescope programmes on the polarization of such binaries.</p>
+    </div>
+    <figure class="shock">
+      <div><svg viewBox="0 0 640 372" role="img" aria-label="Straight wind lines leave a pulsar on the left and its companion star on the right. They end at a curved shock that wraps around the companion."><path class="p" d="M88.1 186.0L0.0 186.0M88.2 188.6L0.0 196.3M88.5 191.2L0.0 206.8M89.1 193.7L0.0 217.6M89.9 196.2L0.0 228.9M90.9 198.6L0.0 241.0M92.1 201.0L0.0 254.1M93.5 203.2L0.0 268.6M95.1 205.2L0.0 285.0M96.8 207.2L0.0 304.0M98.8 208.9L0.0 326.6M100.8 210.5L0.0 354.5M103.0 211.9L10.6 372.0M105.4 213.1L31.3 372.0M107.8 214.1L50.3 372.0M110.3 214.9L68.2 372.0M112.8 215.5L85.2 372.0M115.4 215.8L101.7 372.0M118.0 215.9L118.0 372.0M120.6 215.8L134.3 372.0M123.2 215.5L150.8 372.0M125.7 214.9L167.8 372.0M128.2 214.1L185.7 372.0M130.6 213.1L204.7 372.0M133.0 211.9L225.4 372.0M135.2 210.5L248.2 372.0M137.2 208.9L274.1 372.0M139.2 207.2L304.0 372.0M140.9 205.2L339.7 372.0M142.5 203.2L383.6 372.0M143.9 201.0L394.4 345.6M145.1 198.6L382.1 309.2M146.1 196.2L373.6 279.0M146.9 193.7L367.8 252.9M147.5 191.2L364.1 229.4M147.8 188.6L361.9 207.3M147.9 186.0L361.2 186.0M147.8 183.4L361.9 164.7M147.5 180.8L364.1 142.6M146.9 178.3L367.8 119.1M146.1 175.8L373.6 93.0M145.1 173.4L382.1 62.8M143.9 171.0L394.4 26.4M142.5 168.8L383.6 0.0M140.9 166.8L339.7 0.0M139.2 164.8L304.0 0.0M137.2 163.1L274.1 0.0M135.2 161.5L248.2 0.0M133.0 160.1L225.4 0.0M130.6 158.9L204.7 0.0M128.2 157.9L185.7 0.0M125.7 157.1L167.8 0.0M123.2 156.5L150.8 0.0M120.6 156.2L134.3 0.0M118.0 156.1L118.0 0.0M115.4 156.2L101.7 0.0M112.8 156.5L85.2 0.0M110.3 157.1L68.2 0.0M107.8 157.9L50.3 0.0M105.4 158.9L31.3 0.0M103.0 160.1L10.6 0.0M100.8 161.5L0.0 17.5M98.8 163.1L0.0 45.4M96.8 164.8L0.0 68.0M95.1 166.8L0.0 87.0M93.5 168.8L0.0 103.4M92.1 171.0L0.0 117.9M90.9 173.4L0.0 131.0M89.9 175.8L0.0 143.1M89.1 178.3L0.0 154.4M88.5 180.8L0.0 165.2M88.2 183.4L0.0 175.7"/><path class="c" d="M501.7 186.0L640.0 186.0M500.6 177.8L640.0 140.4M497.4 170.2L640.0 87.9M492.4 163.6L640.0 16.0M485.8 158.6L577.4 0.0M478.2 155.4L519.8 0.0M470.0 154.3L470.0 0.0M461.8 155.4L420.2 0.0M454.2 158.6L388.2 44.2M447.6 163.6L374.3 90.3M442.6 170.2L366.5 126.3M439.4 177.8L362.5 157.2M438.3 186.0L361.2 186.0M439.4 194.2L362.5 214.8M442.6 201.8L366.5 245.7M447.6 208.4L374.3 281.7M454.2 213.4L388.2 327.8M461.8 216.6L420.2 372.0M470.0 217.7L470.0 372.0M478.2 216.6L519.8 372.0M485.8 213.4L577.4 372.0M492.4 208.4L640.0 356.0M497.4 201.8L640.0 284.1M500.6 194.2L640.0 231.6"/><path class="front" d="M406.7 377.8L404.0 370.9L401.4 364.3L399.0 357.9L396.7 351.8L394.5 345.8L392.4 340.1L390.5 334.6L388.6 329.2L386.9 324.0L385.2 319.0L383.7 314.1L382.2 309.3L380.8 304.7L379.4 300.2L378.1 295.8L376.9 291.5L375.8 287.3L374.7 283.2L373.7 279.2L372.7 275.2L371.8 271.4L370.9 267.6L370.1 263.8L369.3 260.2L368.5 256.6L367.9 253.0L367.2 249.5L366.6 246.1L366.0 242.7L365.5 239.3L365.0 236.0L364.5 232.7L364.1 229.4L363.7 226.2L363.3 223.0L363.0 219.9L362.7 216.7L362.4 213.6L362.1 210.5L361.9 207.4L361.7 204.3L361.6 201.2L361.5 198.2L361.4 195.1L361.3 192.1L361.2 189.1L361.2 186.0L361.2 182.9L361.3 179.9L361.4 176.9L361.5 173.8L361.6 170.8L361.7 167.7L361.9 164.6L362.1 161.5L362.4 158.4L362.7 155.3L363.0 152.1L363.3 149.0L363.7 145.8L364.1 142.6L364.5 139.3L365.0 136.0L365.5 132.7L366.0 129.3L366.6 125.9L367.2 122.5L367.9 119.0L368.5 115.4L369.3 111.8L370.1 108.2L370.9 104.4L371.8 100.6L372.7 96.8L373.7 92.8L374.7 88.8L375.8 84.7L376.9 80.5L378.1 76.2L379.4 71.8L380.8 67.3L382.2 62.7L383.7 57.9L385.2 53.0L386.9 48.0L388.6 42.8L390.5 37.4L392.4 31.9L394.5 26.2L396.7 20.2L399.0 14.1L401.4 7.7L404.0 1.1L406.7 -5.8L406.7 -5.8"/><circle class="star" cx="118" cy="186.0" r="7"/><circle class="star" cx="470" cy="186.0" r="15"/></svg><span style="left:18.4%;top:57%">Pulsar</span><span style="left:73.4%;top:57%">Companion star</span><span style="left:60.500%;top:4%" class="hot">Shock</span></div>
+      <figcaption>The wind of a pulsar meets the wind of its companion star. Here the pulsar wind has five times the momentum of the other, so the shock wraps around the companion. The curve is the thin-shell solution of Cantó, Raga and Wilkin (1996), without orbital motion.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section class="band deep" id="publications">
+  <h2>Publications</h2>
+  <div class="list">
+    <h3>First author</h3>
+    <ul>
+      <li><a href="https://doi.org/10.1093/mnras/stag2215">Temporal polarization properties of accretion flows into supermassive black holes: INSANE as an alternative</a>
+        <p><b>J.&nbsp;S.&nbsp;Long</b>, A.&nbsp;Uniyal, Y.&nbsp;Mizuno, K.&nbsp;Chatterjee and K.&nbsp;Wu, 2026b, <i>MNRAS</i>, 554, stag2215. <a href="https://arxiv.org/abs/2611.22707">arXiv:2611.22707</a></p></li>
+      <li><a href="https://doi.org/10.1093/mnras/stag1149">From morphology to variability: radiative cooling effects on horizon-scale polarization in two-temperature GRMHD simulations</a>
+        <p><b>J.&nbsp;S.&nbsp;Long</b>, A.&nbsp;Uniyal, M.&nbsp;Zhang, Y.&nbsp;Mizuno, Z.&nbsp;Younsi, C.&nbsp;M.&nbsp;Fromm and K.&nbsp;Wu, 2026a, <i>MNRAS</i>, 550, stag1149. <a href="https://arxiv.org/abs/2606.16818">arXiv:2606.16818</a></p></li>
+      <li><a href="https://doi.org/10.3847/1538-4357/ac7720">XMM-Newton and NuSTAR observations of the compact millisecond pulsar binary PSR J1653−0158</a>
+        <p><b>J.&nbsp;S.&nbsp;Long</b>, A.&nbsp;K.&nbsp;H.&nbsp;Kong, K.&nbsp;Wu, J.&nbsp;Takata, Q.&nbsp;Han, D.&nbsp;C.&nbsp;Y.&nbsp;Hui and K.&nbsp;L.&nbsp;Li, 2022, <i>ApJ</i>, 934, 17. <a href="https://arxiv.org/abs/2206.05702">arXiv:2206.05702</a></p></li>
+    </ul>
+    <h3>Co-author</h3>
+    <ul>
+      <li><a href="https://doi.org/10.3847/1538-4357/adc0fd">A multimessenger mass determination method for LISA neutron star–white dwarf binaries</a>
+        <p>K.&nbsp;J.&nbsp;Li, <b>J.&nbsp;S.&nbsp;Long</b>, K.&nbsp;Wu and A.&nbsp;K.&nbsp;H.&nbsp;Kong, 2025, <i>ApJ</i>, 984, 41. <a href="https://arxiv.org/abs/2503.13216">arXiv:2503.13216</a></p></li>
+      <li><a href="https://doi.org/10.1051/0004-6361/202451775">Discovery of polarized X-ray emission from the accreting millisecond pulsar SRGA J144459.2−604207</a>
+        <p>A.&nbsp;Papitto, A.&nbsp;Di Marco, J.&nbsp;Poutanen and 22 others, including <b>S.&nbsp;Long</b>, 2025, <i>A&amp;A</i>, 694, A37. <a href="https://arxiv.org/abs/2408.00608">arXiv:2408.00608</a></p></li>
+    </ul>
+    <h3>In preparation</h3>
+    <ul>
+      <li>Neutrino echoes from black-hole-forming supernovae <p><b>J.&nbsp;S.&nbsp;Long</b>, K.-C. Pan, et al.</p></li>
+      <li>General relativistic polarized radiative transfer for moving hot spots in Kerr spacetime <p><b>J.&nbsp;S.&nbsp;Long</b> and K.&nbsp;Wu</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="codes">
+  <h2>Codes</h2>
+  <div class="four">
+    <div><h3>Neutrino transport in 3D</h3><p>A special relativistic Monte Carlo code in C++/Kokkos for CPUs and GPUs. It includes the energy that neutrinos lose by scattering on electrons.</p></div>
+    <div><h3>Neutrinos in curved spacetime</h3><p>A general relativistic ray tracing code that follows neutrinos through a collapsing star, tested against a published neutrino echo.</p></div>
+    <div><h3>Polarized light from hot spots</h3><p>A code for polarized radiative transfer from hot spots that move around a spinning black hole.</p></div>
+    <div><h3>Community codes</h3><p>H-AMR for 3D GRMHD, GR1D for stellar collapse, and RAPTOR and BHOSS for polarized images. I program in Python, Fortran and C++.</p></div>
+  </div>
+</section>
+
+<section class="band rows" id="talks">
+  <h2>Talks and posters</h2>
+  <ul>
+    <li><span>2025</span><div><b>Electron thermodynamics in accretion flow near a supermassive black hole and its polarization signatures</b><p>Black Hole Shadow Conference, Tsung-Dao Lee Institute, Shanghai</p></div></li>
+    <li><span>2023, 2025</span><div><b>Multi-messenger mass determination method: LISA neutron star–white dwarf binaries</b><p>Shanghai Astronomical Observatory; Fudan University; London–Oldenburg Relativity Seminar (online); 10th KAGRA International Workshop, Taiwan</p></div></li>
+    <li><span>2024</span><div><b>Polarization from intra-binary bow shocks in compact pulsar binaries</b><p>Astrophysics Seminar, MSSL, University College London</p></div></li>
+    <li><span>2023, 2024</span><div><b>Probing QCD phase transitions with neutrinos from neutron star mergers</b><p>SPINS-UK, Southampton; DTP/TALENT School, ECT*, Trento; NCTS Annual Theory Meeting, Taiwan</p></div></li>
+    <li><span>2023</span><div><b>Neutrino emission from remnant of neutron star mergers</b><p>Interstellar and Intergalactic Insights, National Taiwan Normal University</p></div></li>
+    <li><span>2022</span><div><b>Multi-messenger study of ultra-compact millisecond pulsar binaries</b><p>Annual Meeting of the Astronomical Society of the Republic of China, Taiwan <em>Best Oral Presentation Award</em></p></div></li>
+    <li><span>2019</span><div><b>Numerical study of stellar collapse in self-interacting massive scalar-tensor theory</b><p>International Workshop on Dark Matter, Dark Energy and Antimatter Asymmetry, NCTS, Taiwan</p></div></li>
+    <li><span>2020–2023</span><div><b>Three posters on ultra-compact millisecond pulsar binaries</b><p>Annual Meetings of the Physical Society of Taiwan, 2022 and 2023; Research Poster Competition, National Tsing Hua University, 2020 <em>Best Award</em></p></div></li>
+  </ul>
+</section>
+
+<section class="band rows tint" id="background">
+  <h2>Background</h2>
+  <div class="two">
+    <div>
+      <h3>Education and research visits</h3>
+      <ul>
+        <li><span>2023–present</span><div><b>PhD in astrophysics, University College London</b><p>Thesis: <i>Multi-messenger signatures from compact objects: photons and neutrinos</i>. Supervisors: Kinwah Wu and Silvia Zane, Mullard Space Science Laboratory.</p></div></li>
+        <li><span>2025–2026</span><div><b>Visiting PhD student, Tsung-Dao Lee Institute, Shanghai</b><p>Six months with Yosuke Mizuno.</p></div></li>
+        <li><span>2020–2023</span><div><b>MSc in astronomy, National Tsing Hua University, Taiwan</b><p>Thesis: <i>Multi-messenger astronomy of compact millisecond pulsar binaries</i>. Supervisors: Albert Kong and Kinwah Wu.</p></div></li>
+        <li><span>2016–2020</span><div><b>BSc in physics, Chung Yuan Christian University, Taiwan</b><p>Summer research at the Chinese University of Hong Kong (2018) and National Tsing Hua University (2019).</p></div></li>
+      </ul>
+      <h3>Teaching and service</h3>
+      <ul>
+        <li><span>2026</span><div>Teaching assistant, Time Domain Analysis for Astronomy and Space Science, University College London</div></li>
+        <li><span>2024–2025</span><div>Organizer of the MSSL astrophysics seminar</div></li>
+        <li><span>2024–present</span><div>Member of the IXPE working group on pulsar wind nebulae and pulsars</div></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Awards and observing time</h3>
+      <ul>
+        <li><span>2025</span><div>Exchange funding, Tsung-Dao Lee Institute</div></li>
+        <li><span>2024</span><div>Travel grant, ECT*, Trento</div></li>
+        <li><span>2023</span><div>Research Excellence Scholarship, University College London</div></li>
+        <li><span>2022–2023</span><div>20.4 hours on the Liverpool Telescope as principal investigator</div></li>
+        <li><span>2022</span><div>Elite Student Award, top postgraduate student of the year, College of Science, National Tsing Hua University</div></li>
+        <li><span>2020</span><div>Jiang Shuhao Excellent Mainland Students Scholarship</div></li>
+        <li><span>2017–2019</span><div>Top physics student of the year in 2017, 2018 and 2019, Chung Yuan Christian University</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band end" id="contact">
+  <h2>Contact</h2>
+  <p class="mail"><a href="mailto:sinan.long.23@ucl.ac.uk">sinan.long.23@ucl.ac.uk</a></p>
+  <address>Mullard Space Science Laboratory<br>University College London<br>Holmbury St Mary, Dorking, Surrey RH5 6NT, United Kingdom</address>
+  <p class="links"><a href="Jane_SiNan_Long_CV.pdf">CV (PDF)</a> <a href="https://orcid.org/0000-0002-2126-0050">ORCID 0000-0002-2126-0050</a></p>
+  <p class="foot"><span>I speak Mandarin Chinese and English.</span> <span>Last updated December 2026</span> <a href="#top">Back to top</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
